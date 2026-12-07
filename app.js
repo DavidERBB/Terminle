@@ -394,7 +394,7 @@ function render() {
     $("difficulty").textContent = puzzle.difficulty;
     $("difficulty").className = `badge d-${puzzle.difficulty.toLowerCase()}`;
     $("filename").textContent = `puzzle.${EXT[String(puzzle.language).toLowerCase()] ?? "txt"}`;
-    $("info").innerHTML = `<span>Puzzle ${index + 1}/${puzzles.length}</span><span>Tries: ${today.tries}/${MAX_TRIES}</span>`;
+    $("info").innerHTML = `<span>Puzzle ${index + 1}/${puzzles.length}</span><span id="triescount">Tries: ${today.tries}/${MAX_TRIES}</span>`;
 
     const codeEl = document.createElement("code");
     for (const line of puzzle.code.split("\n")) {
@@ -442,6 +442,7 @@ function finishPuzzle(correct, puzzle) {
     if (isLast) updateStreak();
     writeSave();
     renderStatus();
+    $("triescount").textContent = `Tries: ${attempts}/${MAX_TRIES}`;
 
     locked = true;
     $("guess").disabled = true;
@@ -488,6 +489,7 @@ function submitGuess() {
     today.tries++;
     today.wrong.push(input);
     if (today.tries >= MAX_TRIES) {
+        $("previousguesses").append(guessRow(input));
         finishPuzzle(false, puzzle);
     } else {
         writeSave();
