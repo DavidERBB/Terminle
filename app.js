@@ -398,7 +398,7 @@ function render() {
     }
     $("code").replaceChildren(codeEl);
 
-    $("wrongguesses").replaceChildren(
+    $("previousguesses").replaceChildren(
         ...today.wrong.map((w) => {
             const li = document.createElement("li");
             li.textContent = w;
@@ -421,7 +421,7 @@ function showFinish() {
     const score = today.results.filter((r) => r.correct).length;
     $("guess").disabled = true;
     $("code").replaceChildren();
-    $("wrongguesses").replaceChildren();
+    $("previousguesses").replaceChildren();
     $("next").hidden = true;
     showAnswer("final", `Done for today! ${score}/${puzzles.length}\n\n${shareText()}`);
     $("share").hidden = false;

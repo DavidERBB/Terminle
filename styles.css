@@ -283,18 +283,18 @@ h1::after {
 #result.correct strong { color: var(--green); }
 #result.wrong strong { color: var(--red); }
 
-#wrongguesses {
+#previousguesses {
     margin: 0 0 16px;
     padding: 0;
     list-style: none;
 }
-#wrongguesses:empty { display: none; }
-#wrongguesses li {
+#previousguesses:empty { display: none; }
+#previousguesses li {
     color: var(--red);
     font-size: 0.9rem;
     text-decoration: line-through;
 }
-#wrongguesses li::before {
+#previousguesses li::before {
     content: "✗ ";
     display: inline-block;
     margin-right: 4px;
