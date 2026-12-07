@@ -373,6 +373,13 @@ function showAnswer(className, text) {
     el.scrollIntoView({ block: "nearest", behavior });
 }
 
+function guessRow(text, correct = false) {
+    const row = document.createElement("li");
+    row.textContent = text;
+    if (correct) row.className = "ok";
+    return row;
+}
+
 // View functions
 function render() {
     renderStatus();
@@ -399,11 +406,7 @@ function render() {
     $("code").replaceChildren(codeEl);
 
     $("previousguesses").replaceChildren(
-        ...today.wrong.map((w) => {
-            const li = document.createElement("li");
-            li.textContent = w;
-            return li;
-        })
+        ...today.wrong.map((guess) => guessRow(guess))
     );
 
     showAnswer("", "");
@@ -477,6 +480,7 @@ function submitGuess() {
     $("guess").value = "";
 
     if (isCorrect(input, puzzle)) {
+        $("previousguesses").append(guessRow(input, true));
         finishPuzzle(true, puzzle);
         return;
     }

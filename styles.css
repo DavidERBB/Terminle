@@ -300,6 +300,11 @@ h1::after {
     margin-right: 4px;
     text-decoration: none;
 }
+#previousguesses li.ok {
+    color: var(--green);
+    text-decoration: none;
+}
+#previousguesses li.ok::before { content: "✓ "; }
 
 /* ---------- Buttons ---------- */
 .actions {
