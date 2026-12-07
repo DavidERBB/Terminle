@@ -443,6 +443,7 @@ function finishPuzzle(correct, puzzle) {
     locked = true;
     $("guess").disabled = true;
     if (correct) {
+        $("guess").classList.remove("shake");
         const win = $("window");
         win.classList.remove("glow");
         void win.offsetWidth;
