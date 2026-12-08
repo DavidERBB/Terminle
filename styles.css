@@ -250,6 +250,7 @@ h1::after {
 #guess:disabled { opacity: 0.5; }
 #guess.shake {
     border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(248, 81, 73, 0.2);
     animation: shake 0.35s;
 }
 @keyframes shake {
