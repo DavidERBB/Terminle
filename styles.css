@@ -125,6 +125,15 @@ h1::after {
     to { box-shadow: 0 0 0 16px rgba(63, 185, 80, 0); }
 }
 
+.language {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text);
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+}
+.language:empty { display: none; }
+
 .window-bar {
     display: flex;
     align-items: center;

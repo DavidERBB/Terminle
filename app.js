@@ -395,6 +395,7 @@ function render() {
     $("play").hidden = false;
     $("difficulty").textContent = puzzle.difficulty;
     $("difficulty").className = `badge d-${puzzle.difficulty.toLowerCase()}`;
+    $("language").textContent = puzzle.language;
     $("filename").textContent = `puzzle.${EXT[String(puzzle.language).toLowerCase()] ?? "txt"}`;
     $("info").innerHTML = `<span>Puzzle ${index + 1}/${puzzles.length}</span><span id="triescount">Tries: ${today.tries}/${MAX_TRIES}</span>`;
 
