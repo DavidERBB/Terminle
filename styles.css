@@ -250,6 +250,7 @@ h1::after {
 #guess:disabled { opacity: 0.5; }
 #guess.shake {
     border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(248, 81, 73, 0.2);
     animation: shake 0.35s;
 }
 @keyframes shake {
@@ -283,23 +284,28 @@ h1::after {
 #result.correct strong { color: var(--green); }
 #result.wrong strong { color: var(--red); }
 
-#wrongguesses {
-    margin: 0 0 16px;
+#previousguesses {
+    margin: 8px 0 16px;
     padding: 0;
     list-style: none;
 }
-#wrongguesses:empty { display: none; }
-#wrongguesses li {
+#previousguesses:empty { display: none; }
+#previousguesses li {
     color: var(--red);
     font-size: 0.9rem;
     text-decoration: line-through;
 }
-#wrongguesses li::before {
+#previousguesses li::before {
     content: "✗ ";
     display: inline-block;
     margin-right: 4px;
     text-decoration: none;
 }
+#previousguesses li.ok {
+    color: var(--green);
+    text-decoration: none;
+}
+#previousguesses li.ok::before { content: "✓ "; }
 
 /* ---------- Buttons ---------- */
 .actions {
