@@ -613,8 +613,8 @@
       "language": "JavaScript",
       "difficulty": "Hard",
       "code": "console.log(\"Terminle\".slice(-3).toUpperCase());",
-      "answer": "MLE",
-      "explanation": "A negative slice counts back from the end, so the last three letters are mle. toUpperCase shouts them."
+      "answer": "NLE",
+      "explanation": "A negative slice counts back from the end, so the last three letters are nle. toUpperCase shouts them."
     },
     {
       "language": "Lua",
@@ -1110,6 +1110,1116 @@
       "code": "fmt.Println(cap([]int{1, 2, 3}[:0]))",
       "answer": "3",
       "explanation": "The length of [:0] is zero, but the capacity still reaches the end of the original slice."
+    }
+  ],
+  [
+    {
+      "language": "Python",
+      "difficulty": "Easy",
+      "code": "print(\"loop\"[::-1])",
+      "answer": "pool",
+      "explanation": "A step of -1 reads the letters backwards. loop turns into pool."
+    },
+    {
+      "language": "C#",
+      "difficulty": "Medium",
+      "code": "Console.WriteLine(\"puzzle\".Substring(2, 3));",
+      "answer": "zzl",
+      "explanation": "Substring takes a start and a length, not an end index. Three letters from index 2 are zzl."
+    },
+    {
+      "language": "TypeScript",
+      "difficulty": "Hard",
+      "code": "function glue(a: string, b: string): string {\n  return a.slice(0, 2) + b.slice(1);\n}\nconsole.log(glue(\"code\", \"xy\"));",
+      "answer": "coy",
+      "explanation": "The first slice keeps co. The second starts one in, so y. Together they spell coy."
+    },
+    {
+      "language": "Scala",
+      "difficulty": "Expert",
+      "code": "println(List(1, 2, 3, 4).filter(_ % 2 == 0).sum)",
+      "answer": "6",
+      "explanation": "2 and 4 are even. sum adds them."
+    },
+    {
+      "language": "R",
+      "difficulty": "Quirk",
+      "code": "cat(paste(\"a\", \"b\", \"c\", sep = \"-\"))",
+      "answer": "a-b-c",
+      "explanation": "paste puts the separator between the pieces and nowhere else."
+    }
+  ],
+  [
+    {
+      "language": "JavaScript",
+      "difficulty": "Easy",
+      "code": "console.log(\"ok\".repeat(4));",
+      "answer": "okokokok",
+      "explanation": "repeat pastes the string end to end, four times."
+    },
+    {
+      "language": "Ruby",
+      "difficulty": "Medium",
+      "code": "puts \"puzzle\"[1, 3]",
+      "answer": "uzz",
+      "explanation": "The slice takes a start and a length. Three letters from index 1 are uzz."
+    },
+    {
+      "language": "Bash",
+      "difficulty": "Hard",
+      "code": "name=bridge\necho ${name:1:3}",
+      "answer": "rid",
+      "explanation": "The slice starts at index 1 and takes three characters: r, i and d."
+    },
+    {
+      "language": "Haskell",
+      "difficulty": "Expert",
+      "code": "main = print (foldr (-) 10 [1, 2, 3])",
+      "answer": "-8",
+      "explanation": "foldr starts at the right: 1 - (2 - (3 - 10)). That is 1 - (2 - (-7)), which is -8."
+    },
+    {
+      "language": "Python",
+      "difficulty": "Quirk",
+      "code": "print(\"a,b,c\".split(\",\", 1))",
+      "answer": "['a', 'b,c']",
+      "explanation": "The 1 is a limit. split cuts once, so the second comma stays inside the last piece."
+    }
+  ],
+  [
+    {
+      "language": "Go",
+      "difficulty": "Easy",
+      "code": "fmt.Println(len(\"gopher\"))",
+      "answer": "6",
+      "explanation": "len counts the bytes. gopher is plain text, so that is six."
+    },
+    {
+      "language": "PHP",
+      "difficulty": "Medium",
+      "code": "echo substr(\"puzzle\", 1, 3);",
+      "answer": "uzz",
+      "explanation": "substr takes a start and a length. Three letters from index 1 are uzz."
+    },
+    {
+      "language": "Lua",
+      "difficulty": "Hard",
+      "code": "print(string.upper(string.reverse(\"step\")))",
+      "answer": "PETS",
+      "explanation": "reverse flips the letters to pets, and upper shouts them."
+    },
+    {
+      "language": "Dart",
+      "difficulty": "Expert",
+      "code": "print([1, 2, 3, 4].where((n) => n % 2 == 0).fold(0, (a, b) => a + b));",
+      "answer": "6",
+      "explanation": "where keeps 2 and 4. fold adds them."
+    },
+    {
+      "language": "JavaScript",
+      "difficulty": "Quirk",
+      "code": "console.log(null + 1, undefined + 1);",
+      "answer": "1 NaN",
+      "explanation": "null becomes 0 in arithmetic, so the sum is 1. undefined becomes NaN, and that sticks."
+    }
+  ],
+  [
+    {
+      "language": "Rust",
+      "difficulty": "Easy",
+      "code": "println!(\"{}\", \"rust\".len());",
+      "answer": "4",
+      "explanation": "len counts the bytes. rust has four."
+    },
+    {
+      "language": "Swift",
+      "difficulty": "Medium",
+      "code": "print(\"puzzle\".prefix(3))",
+      "answer": "puz",
+      "explanation": "prefix keeps the first three characters."
+    },
+    {
+      "language": "SQLite",
+      "difficulty": "Hard",
+      "code": "SELECT SUBSTR('level', 1, 2) || SUBSTR('level', 4);",
+      "answer": "leel",
+      "explanation": "The first piece is le. From the fourth character onward is el. || glues them and skips the v."
+    },
+    {
+      "language": "C",
+      "difficulty": "Expert",
+      "code": "printf(\"%d\", 015);",
+      "answer": "13",
+      "explanation": "A leading zero makes the literal octal. 1*8 + 5 is 13, not fifteen."
+    },
+    {
+      "language": "Go",
+      "difficulty": "Quirk",
+      "code": "fmt.Println(strings.Trim(\"...go...\", \".\"))",
+      "answer": "go",
+      "explanation": "Trim removes every leading or trailing character from the cut set, not one dot and not a whole prefix."
+    }
+  ],
+  [
+    {
+      "language": "Java",
+      "difficulty": "Easy",
+      "code": "System.out.println(\"java\".toUpperCase());",
+      "answer": "JAVA",
+      "explanation": "toUpperCase shouts every letter."
+    },
+    {
+      "language": "Kotlin",
+      "difficulty": "Medium",
+      "code": "println(\"puzzle\".substring(1, 4))",
+      "answer": "uzz",
+      "explanation": "substring stops before the end index. Indexes 1, 2 and 3 are u, z and z."
+    },
+    {
+      "language": "Elixir",
+      "difficulty": "Hard",
+      "code": "IO.puts(String.upcase(String.reverse(\"step\")))",
+      "answer": "PETS",
+      "explanation": "reverse flips the letters to pets, and upcase shouts them."
+    },
+    {
+      "language": "Perl",
+      "difficulty": "Expert",
+      "code": "print scalar reverse \"step\";",
+      "answer": "pets",
+      "explanation": "reverse in print would flip a list, not the letters. scalar forces the character reverse, so step becomes pets."
+    },
+    {
+      "language": "Rust",
+      "difficulty": "Quirk",
+      "code": "println!(\"{}\", true as i32 + true as i32);",
+      "answer": "2",
+      "explanation": "A boolean cast to an integer is 1. Two of them add up to 2."
+    }
+  ],
+  [
+    {
+      "language": "C#",
+      "difficulty": "Easy",
+      "code": "Console.WriteLine(\"hi\".ToUpper());",
+      "answer": "HI",
+      "explanation": "ToUpper shouts every letter."
+    },
+    {
+      "language": "TypeScript",
+      "difficulty": "Medium",
+      "code": "const word: string = \"puzzle\";\nconsole.log(word.slice(1, 4));",
+      "answer": "uzz",
+      "explanation": "slice starts at index 1 and stops before 4, so the letters are u, z and z."
+    },
+    {
+      "language": "Scala",
+      "difficulty": "Hard",
+      "code": "val s = \"level\"\nprintln(s.substring(0, 2) + s.substring(3))",
+      "answer": "leel",
+      "explanation": "The first slice keeps le and the second starts at the second e. The v is skipped."
+    },
+    {
+      "language": "R",
+      "difficulty": "Expert",
+      "code": "cat(prod(1:4))",
+      "answer": "24",
+      "explanation": "prod multiplies the range. 1 * 2 * 3 * 4 is 24."
+    },
+    {
+      "language": "Java",
+      "difficulty": "Quirk",
+      "code": "System.out.println(1 + 2 + \"3\" + 4);",
+      "answer": "334",
+      "explanation": "The numbers add first: 1 + 2 is 3. From the string onward everything is glued on, so 33 then 334."
+    }
+  ],
+  [
+    {
+      "language": "Ruby",
+      "difficulty": "Easy",
+      "code": "puts \"ruby\".upcase",
+      "answer": "RUBY",
+      "explanation": "upcase shouts every letter."
+    },
+    {
+      "language": "Bash",
+      "difficulty": "Medium",
+      "code": "echo $((17 / 5))",
+      "answer": "3",
+      "explanation": "Bash divides whole numbers and drops the fraction, so 17 / 5 is 3."
+    },
+    {
+      "language": "Haskell",
+      "difficulty": "Hard",
+      "code": "main = print (sum [n * n | n <- [1..4]])",
+      "answer": "30",
+      "explanation": "The squares are 1, 4, 9 and 16. sum adds them."
+    },
+    {
+      "language": "Python",
+      "difficulty": "Expert",
+      "code": "funcs = [lambda i=i: i for i in range(3)]\nprint([f() for f in funcs])",
+      "answer": "[0, 1, 2]",
+      "explanation": "The default i=i is saved when each function is created, so every lambda keeps the i from its own turn."
+    },
+    {
+      "language": "C#",
+      "difficulty": "Quirk",
+      "code": "Console.WriteLine(\"aa\".Replace(\"a\", \"oo\"));",
+      "answer": "oooo",
+      "explanation": "Replace changes every match. Each a grows into oo, so the word doubles twice."
+    }
+  ],
+  [
+    {
+      "language": "PHP",
+      "difficulty": "Easy",
+      "code": "echo strlen(\"snippet\");",
+      "answer": "7",
+      "explanation": "strlen counts the characters. snippet has seven."
+    },
+    {
+      "language": "Lua",
+      "difficulty": "Medium",
+      "code": "print(string.sub(\"puzzle\", 2, 4))",
+      "answer": "uzz",
+      "explanation": "string.sub is 1-based and the end is included. Characters 2, 3 and 4 are uzz."
+    },
+    {
+      "language": "Dart",
+      "difficulty": "Hard",
+      "code": "var s = \"level\";\nprint(s.substring(0, 2) + s.substring(3));",
+      "answer": "leel",
+      "explanation": "The first slice keeps le and the second starts at the second e. The v is skipped."
+    },
+    {
+      "language": "JavaScript",
+      "difficulty": "Expert",
+      "code": "console.log([1, 2, 3].reduce((a, b) => a - b));",
+      "answer": "-4",
+      "explanation": "With no starting value, reduce begins at the first item. (1 - 2) - 3 is -4."
+    },
+    {
+      "language": "Ruby",
+      "difficulty": "Quirk",
+      "code": "puts \"Go\".swapcase",
+      "answer": "gO",
+      "explanation": "swapcase flips every letter. The capital sinks and the small letter rises."
+    }
+  ],
+  [
+    {
+      "language": "Swift",
+      "difficulty": "Easy",
+      "code": "print(\"swift\".uppercased())",
+      "answer": "SWIFT",
+      "explanation": "uppercased shouts every letter."
+    },
+    {
+      "language": "SQLite",
+      "difficulty": "Medium",
+      "code": "SELECT SUBSTR('puzzle', 2, 3);",
+      "answer": "uzz",
+      "explanation": "SUBSTR is 1-based and the third argument is a length. Three letters from the second are uzz."
+    },
+    {
+      "language": "C",
+      "difficulty": "Hard",
+      "code": "printf(\"%c%c\", 'd' + 1, 'a' + 2);",
+      "answer": "ec",
+      "explanation": "Letters sit on a number line. One past d is e, and two past a is c."
+    },
+    {
+      "language": "Go",
+      "difficulty": "Expert",
+      "code": "fmt.Println(8 % 3 * 2)",
+      "answer": "4",
+      "explanation": "% and * share a precedence and run left to right. 8 % 3 is 2, then 2 * 2 is 4."
+    },
+    {
+      "language": "PHP",
+      "difficulty": "Quirk",
+      "code": "echo str_replace(\"a\", \"o\", \"java\");",
+      "answer": "jovo",
+      "explanation": "str_replace changes every match. Both a's in java become o."
+    }
+  ],
+  [
+    {
+      "language": "Kotlin",
+      "difficulty": "Easy",
+      "code": "println(\"ok\".repeat(3))",
+      "answer": "okokok",
+      "explanation": "repeat pastes the string end to end, three times."
+    },
+    {
+      "language": "Elixir",
+      "difficulty": "Medium",
+      "code": "IO.puts(String.slice(\"puzzle\", 1, 3))",
+      "answer": "uzz",
+      "explanation": "slice is 0-based and the third argument is a length. Three letters from index 1 are uzz."
+    },
+    {
+      "language": "Perl",
+      "difficulty": "Hard",
+      "code": "print uc(scalar reverse \"step\");",
+      "answer": "PETS",
+      "explanation": "scalar reverse flips the letters to pets. uc then shouts them."
+    },
+    {
+      "language": "Rust",
+      "difficulty": "Expert",
+      "code": "println!(\"{}\", [1, 2, 3, 4].iter().filter(|n| *n % 2 == 0).sum::<i32>());",
+      "answer": "6",
+      "explanation": "2 and 4 are even. The filter keeps them and the sum is 6."
+    },
+    {
+      "language": "Swift",
+      "difficulty": "Quirk",
+      "code": "print(7 / 2 * 2)",
+      "answer": "6",
+      "explanation": "The operators run left to right on integers. 7 / 2 is 3, then 3 * 2 is 6."
+    }
+  ],
+  [
+    {
+      "language": "TypeScript",
+      "difficulty": "Easy",
+      "code": "function shout(s: string): string {\n  return s.toUpperCase();\n}\nconsole.log(shout(\"ts\"));",
+      "answer": "TS",
+      "explanation": "shout returns the shouted text. ts becomes TS."
+    },
+    {
+      "language": "Scala",
+      "difficulty": "Medium",
+      "code": "println(\"puzzle\".substring(1, 4))",
+      "answer": "uzz",
+      "explanation": "substring stops before the end index. Indexes 1, 2 and 3 are uzz."
+    },
+    {
+      "language": "R",
+      "difficulty": "Hard",
+      "code": "cat(paste(rev(c(\"p\", \"e\", \"t\", \"s\")), collapse = \"\"))",
+      "answer": "step",
+      "explanation": "rev flips the vector to s, t, e, p. paste with an empty collapse glues that into step."
+    },
+    {
+      "language": "Java",
+      "difficulty": "Expert",
+      "code": "System.out.println(\"5\" + 1 + 2);",
+      "answer": "512",
+      "explanation": "+ runs left to right. The string turns the numbers into text, so this is 5, then 1, then 2."
+    },
+    {
+      "language": "Kotlin",
+      "difficulty": "Quirk",
+      "code": "println(\"5\" + 2)",
+      "answer": "52",
+      "explanation": "+ next to a string glues text. The number is turned into a digit, not added."
+    }
+  ],
+  [
+    {
+      "language": "Bash",
+      "difficulty": "Easy",
+      "code": "echo $((6 * 6))",
+      "answer": "36",
+      "explanation": "$(( )) does the arithmetic. 6 times 6 is 36."
+    },
+    {
+      "language": "Haskell",
+      "difficulty": "Medium",
+      "code": "main = putStrLn (take 3 \"puzzle\")",
+      "answer": "puz",
+      "explanation": "take keeps the first three characters."
+    },
+    {
+      "language": "Python",
+      "difficulty": "Hard",
+      "code": "word = \"bridge\"\nprint(word[1:4][::-1])",
+      "answer": "dir",
+      "explanation": "Indexes 1, 2 and 3 are r, i and d. Reversing that slice spells dir."
+    },
+    {
+      "language": "C#",
+      "difficulty": "Expert",
+      "code": "Console.WriteLine($\"go{2 + 2}\");",
+      "answer": "go4",
+      "explanation": "The braces run the sum first. 2 + 2 is 4, and that digit is glued onto go."
+    },
+    {
+      "language": "TypeScript",
+      "difficulty": "Quirk",
+      "code": "console.log(+\"  7  \" + +\"3\");",
+      "answer": "10",
+      "explanation": "A unary plus reads the text as a number and ignores the surrounding spaces. 7 + 3 is 10."
+    }
+  ],
+  [
+    {
+      "language": "Lua",
+      "difficulty": "Easy",
+      "code": "print(#\"snippet\")",
+      "answer": "7",
+      "explanation": "# counts the characters in the string. snippet has seven."
+    },
+    {
+      "language": "Dart",
+      "difficulty": "Medium",
+      "code": "print(\"puzzle\".substring(1, 4));",
+      "answer": "uzz",
+      "explanation": "substring stops before the end index. Indexes 1, 2 and 3 are uzz."
+    },
+    {
+      "language": "JavaScript",
+      "difficulty": "Hard",
+      "code": "console.log(\"5\" - 1 + \"2\");",
+      "answer": "42",
+      "explanation": "Subtraction turns the text into a number, so 5 - 1 is 4. Adding a string then glues on 2."
+    },
+    {
+      "language": "Ruby",
+      "difficulty": "Expert",
+      "code": "puts [1, 2, 3, 4].select(&:even?).sum",
+      "answer": "6",
+      "explanation": "select keeps the even numbers, 2 and 4. sum adds them."
+    },
+    {
+      "language": "Bash",
+      "difficulty": "Quirk",
+      "code": "echo '$((1 + 1))' $((1 + 1))",
+      "answer": "$((1 + 1)) 2",
+      "explanation": "Single quotes are literal, so the first piece stays text. The second piece is real arithmetic and becomes 2."
+    }
+  ],
+  [
+    {
+      "language": "SQLite",
+      "difficulty": "Easy",
+      "code": "SELECT LENGTH('snippet');",
+      "answer": "7",
+      "explanation": "LENGTH counts the characters. The answer is that one cell."
+    },
+    {
+      "language": "C",
+      "difficulty": "Medium",
+      "code": "printf(\"%d\", 17 / 5);",
+      "answer": "3",
+      "explanation": "Dividing two ints drops the fraction. 17 / 5 is 3."
+    },
+    {
+      "language": "Go",
+      "difficulty": "Hard",
+      "code": "s := \"gopher\"\nfmt.Println(s[:2] + s[4:])",
+      "answer": "goer",
+      "explanation": "The first slice keeps go and the second starts at e. ph, in the middle, is left out."
+    },
+    {
+      "language": "PHP",
+      "difficulty": "Expert",
+      "code": "echo 1 . 2 + 3;",
+      "answer": "15",
+      "explanation": "Plus runs before the dot. 2 + 3 is 5, then 1 and 5 are glued into 15."
+    },
+    {
+      "language": "Lua",
+      "difficulty": "Quirk",
+      "code": "print(string.gsub(\"java\", \"a\", \"o\"))",
+      "answer": "jovo 2",
+      "explanation": "gsub returns the new text and the number of replacements. print shows both, so you get jovo and 2."
+    }
+  ],
+  [
+    {
+      "language": "Elixir",
+      "difficulty": "Easy",
+      "code": "IO.puts(String.length(\"snippet\"))",
+      "answer": "7",
+      "explanation": "String.length counts characters. snippet has seven."
+    },
+    {
+      "language": "Perl",
+      "difficulty": "Medium",
+      "code": "print substr(\"puzzle\", 1, 3);",
+      "answer": "uzz",
+      "explanation": "substr takes a start and a length. Three letters from index 1 are uzz."
+    },
+    {
+      "language": "Rust",
+      "difficulty": "Hard",
+      "code": "let s = \"bridge\";\nprintln!(\"{}\", s[1..4].chars().rev().collect::<String>());",
+      "answer": "dir",
+      "explanation": "The slice rid is taken first. chars splits it, rev flips the letters, and collect builds dir."
+    },
+    {
+      "language": "Swift",
+      "difficulty": "Expert",
+      "code": "let n = [1, 2, 3, 4]\nprint(n.filter { $0 > 2 }.reduce(0, +))",
+      "answer": "7",
+      "explanation": "3 and 4 survive the filter. reduce adds them."
+    },
+    {
+      "language": "SQLite",
+      "difficulty": "Quirk",
+      "code": "SELECT SUBSTR('abcdef', -2);",
+      "answer": "ef",
+      "explanation": "A negative start counts back from the end. It begins at e and keeps the rest, ef."
+    }
+  ],
+  [
+    {
+      "language": "Scala",
+      "difficulty": "Easy",
+      "code": "println(\"scala\".toUpperCase)",
+      "answer": "SCALA",
+      "explanation": "toUpperCase shouts every letter."
+    },
+    {
+      "language": "R",
+      "difficulty": "Medium",
+      "code": "cat(substr(\"puzzle\", 2, 4))",
+      "answer": "uzz",
+      "explanation": "substr is 1-based and the end is included. Characters 2 through 4 are uzz."
+    },
+    {
+      "language": "Java",
+      "difficulty": "Hard",
+      "code": "String s = \"level\";\nSystem.out.println(s.substring(0, 2) + s.substring(3));",
+      "answer": "leel",
+      "explanation": "The first slice keeps le and the second starts at the second e. The v in the middle is skipped."
+    },
+    {
+      "language": "Kotlin",
+      "difficulty": "Expert",
+      "code": "println(listOf(1, 2, 3, 4).filter { it % 2 == 0 }.sum())",
+      "answer": "6",
+      "explanation": "2 and 4 are even. sum adds them."
+    },
+    {
+      "language": "Elixir",
+      "difficulty": "Quirk",
+      "code": "IO.puts(7 / 2)",
+      "answer": "3.5",
+      "explanation": "/ keeps the fraction, even when both sides look like integers. div would have cut this to 3."
+    }
+  ],
+  [
+    {
+      "language": "Haskell",
+      "difficulty": "Easy",
+      "code": "main = print (length \"snippet\")",
+      "answer": "7",
+      "explanation": "length counts the characters. snippet has seven."
+    },
+    {
+      "language": "Python",
+      "difficulty": "Medium",
+      "code": "print(\"developer\"[2:6])",
+      "answer": "velo",
+      "explanation": "The slice starts at index 2 and stops before 6, so the letters are v, e, l and o."
+    },
+    {
+      "language": "C#",
+      "difficulty": "Hard",
+      "code": "string s = \"level\";\nConsole.WriteLine(s.Substring(0, 2) + s.Substring(3));",
+      "answer": "leel",
+      "explanation": "Substring(0, 2) keeps le. Substring(3) runs to the end, which is el. The v is skipped."
+    },
+    {
+      "language": "TypeScript",
+      "difficulty": "Expert",
+      "code": "function f(x: number = 2, y: number = x * 3): number {\n  return x + y;\n}\nconsole.log(f(), f(4));",
+      "answer": "8 16",
+      "explanation": "A later default may use an earlier parameter. f() is 2 + 6, and f(4) is 4 + 12."
+    },
+    {
+      "language": "Scala",
+      "difficulty": "Quirk",
+      "code": "println(\"ab\" * 3)",
+      "answer": "ababab",
+      "explanation": "Multiplying a string repeats it. ab three times is ababab."
+    }
+  ],
+  [
+    {
+      "language": "Dart",
+      "difficulty": "Easy",
+      "code": "print(\"dart\".toUpperCase());",
+      "answer": "DART",
+      "explanation": "toUpperCase shouts every letter."
+    },
+    {
+      "language": "JavaScript",
+      "difficulty": "Medium",
+      "code": "console.log(\"ship\".replace(\"p\", \"ft\"));",
+      "answer": "shift",
+      "explanation": "replace changes the first match. The p in ship becomes ft, which spells shift."
+    },
+    {
+      "language": "Ruby",
+      "difficulty": "Hard",
+      "code": "puts \"flow\".reverse.upcase",
+      "answer": "WOLF",
+      "explanation": "reverse flips the letters to wolf, then upcase shouts them."
+    },
+    {
+      "language": "Bash",
+      "difficulty": "Expert",
+      "code": "echo $((2#1101))",
+      "answer": "13",
+      "explanation": "The 2# prefix means base 2. 1101 is 8 + 4 + 1, which is 13."
+    },
+    {
+      "language": "Haskell",
+      "difficulty": "Quirk",
+      "code": "main = putStrLn [succ c | c <- \"hal\"]",
+      "answer": "ibm",
+      "explanation": "succ moves each letter one step on. h, a and l become i, b and m."
+    }
+  ],
+  [
+    {
+      "language": "C",
+      "difficulty": "Easy",
+      "code": "printf(\"%d\", 6 * 6);",
+      "answer": "36",
+      "explanation": "6 times 6 is 36."
+    },
+    {
+      "language": "Go",
+      "difficulty": "Medium",
+      "code": "fmt.Println(\"gopher\"[1:4])",
+      "answer": "oph",
+      "explanation": "The slice starts at index 1 and stops before 4. Those bytes are o, p and h."
+    },
+    {
+      "language": "PHP",
+      "difficulty": "Hard",
+      "code": "echo strtoupper(strrev(\"step\"));",
+      "answer": "PETS",
+      "explanation": "strrev flips the letters to pets, and strtoupper shouts them."
+    },
+    {
+      "language": "Lua",
+      "difficulty": "Expert",
+      "code": "print(1 .. 2 + 3)",
+      "answer": "15",
+      "explanation": "Plus runs before the concat. 2 + 3 is 5, then 1 and 5 are glued into 15."
+    },
+    {
+      "language": "Dart",
+      "difficulty": "Quirk",
+      "code": "print([1, 2, 3].join(\"-\"));",
+      "answer": "1-2-3",
+      "explanation": "join puts the separator between the items and nowhere else."
+    }
+  ],
+  [
+    {
+      "language": "Perl",
+      "difficulty": "Easy",
+      "code": "print uc(\"perl\");",
+      "answer": "PERL",
+      "explanation": "uc shouts every letter. print adds no extra newline text."
+    },
+    {
+      "language": "Rust",
+      "difficulty": "Medium",
+      "code": "let s = \"crates\";\nprintln!(\"{}\", &s[2..5]);",
+      "answer": "ate",
+      "explanation": "The range starts at index 2 and stops before 5, so the bytes are a, t and e."
+    },
+    {
+      "language": "Swift",
+      "difficulty": "Hard",
+      "code": "let s = \"level\"\nprint(String(s.prefix(2)) + String(s.dropFirst(3)))",
+      "answer": "leel",
+      "explanation": "prefix keeps le. dropFirst(3) leaves el. The v in the middle is skipped."
+    },
+    {
+      "language": "SQLite",
+      "difficulty": "Expert",
+      "code": "SELECT SUBSTR('abcdef', -3, 2);",
+      "answer": "de",
+      "explanation": "A negative start counts back from the end, so -3 lands on d. Two characters from there are de."
+    },
+    {
+      "language": "C",
+      "difficulty": "Quirk",
+      "code": "printf(\"%d\", 'b' - 'a' + 3);",
+      "answer": "4",
+      "explanation": "The letters are numbers here. b is one past a, and three more makes 4."
+    }
+  ],
+  [
+    {
+      "language": "R",
+      "difficulty": "Easy",
+      "code": "cat(nchar(\"snippet\"))",
+      "answer": "7",
+      "explanation": "nchar counts the characters. snippet has seven."
+    },
+    {
+      "language": "Java",
+      "difficulty": "Medium",
+      "code": "System.out.println(\"puzzle\".substring(2, 5));",
+      "answer": "zzl",
+      "explanation": "substring stops before the end index. Indexes 2, 3 and 4 are z, z and l."
+    },
+    {
+      "language": "Kotlin",
+      "difficulty": "Hard",
+      "code": "println(\"bridge\".substring(1, 4).reversed())",
+      "answer": "dir",
+      "explanation": "substring keeps rid. reversed then flips those letters."
+    },
+    {
+      "language": "Elixir",
+      "difficulty": "Expert",
+      "code": "IO.puts(Enum.reduce(1..4, 1, fn n, a -> a * n end))",
+      "answer": "24",
+      "explanation": "reduce starts at 1 and multiplies in the range: 1 * 2 * 3 * 4."
+    },
+    {
+      "language": "Perl",
+      "difficulty": "Quirk",
+      "code": "print \"ab\" x 3;",
+      "answer": "ababab",
+      "explanation": "x repeats the text. * would have tried to multiply."
+    }
+  ],
+  [
+    {
+      "language": "Python",
+      "difficulty": "Easy",
+      "code": "print(len(\"snippets\"))",
+      "answer": "8",
+      "explanation": "len counts the characters. snippets has eight."
+    },
+    {
+      "language": "C#",
+      "difficulty": "Medium",
+      "code": "Console.WriteLine(\"code\".Substring(1, 2));",
+      "answer": "od",
+      "explanation": "Two letters from index 1 are o and d."
+    },
+    {
+      "language": "TypeScript",
+      "difficulty": "Hard",
+      "code": "const s: string = \"level\";\nconsole.log(s.slice(0, 2) + s.slice(3));",
+      "answer": "leel",
+      "explanation": "The first slice keeps le and the second starts at the second e. The v in the middle is skipped."
+    },
+    {
+      "language": "Scala",
+      "difficulty": "Expert",
+      "code": "println((1 to 4).foldLeft(1)(_ * _))",
+      "answer": "24",
+      "explanation": "foldLeft starts at 1 and multiplies from the left: 1 * 2 * 3 * 4."
+    },
+    {
+      "language": "R",
+      "difficulty": "Quirk",
+      "code": "cat(7 %/% 2)",
+      "answer": "3",
+      "explanation": "%/% divides and drops the fraction. 7 %/% 2 is 3."
+    }
+  ],
+  [
+    {
+      "language": "JavaScript",
+      "difficulty": "Easy",
+      "code": "console.log(\"ping\".toUpperCase());",
+      "answer": "PING",
+      "explanation": "toUpperCase shouts every letter."
+    },
+    {
+      "language": "Ruby",
+      "difficulty": "Medium",
+      "code": "puts \"crates\"[2, 3]",
+      "answer": "ate",
+      "explanation": "Index 2 is a. Three letters from there are a, t and e."
+    },
+    {
+      "language": "Bash",
+      "difficulty": "Hard",
+      "code": "echo $((2 ** 5))",
+      "answer": "32",
+      "explanation": "** is power. 2 to the power 5 is 32."
+    },
+    {
+      "language": "Haskell",
+      "difficulty": "Expert",
+      "code": "main = putStrLn (filter (\\c -> c /= 'a') \"banana\")",
+      "answer": "bnnn",
+      "explanation": "filter keeps every character that is not a. The three a's drop out."
+    },
+    {
+      "language": "Python",
+      "difficulty": "Quirk",
+      "code": "print(\"\".join(chr(ord(c) + 1) for c in \"hal\"))",
+      "answer": "ibm",
+      "explanation": "Each letter moves one step along the alphabet. h, a and l become i, b and m."
+    }
+  ],
+  [
+    {
+      "language": "Go",
+      "difficulty": "Easy",
+      "code": "fmt.Println(\"go\" + \"lang\")",
+      "answer": "golang",
+      "explanation": "+ on strings glues them in order."
+    },
+    {
+      "language": "PHP",
+      "difficulty": "Medium",
+      "code": "echo substr(\"crates\", 2, 3);",
+      "answer": "ate",
+      "explanation": "Index 2 is a. Three letters from there are ate."
+    },
+    {
+      "language": "Lua",
+      "difficulty": "Hard",
+      "code": "s = \"level\"\nprint(string.sub(s, 1, 2) .. string.sub(s, 4))",
+      "answer": "leel",
+      "explanation": "sub is 1-based. Characters 1 and 2 are le, and from 4 onward is el. The v is skipped."
+    },
+    {
+      "language": "Dart",
+      "difficulty": "Expert",
+      "code": "print(int.parse(\"101\", radix: 2));",
+      "answer": "5",
+      "explanation": "radix 2 reads the text as binary. 101 is 4 + 1, which is 5."
+    },
+    {
+      "language": "JavaScript",
+      "difficulty": "Quirk",
+      "code": "console.log(1 + 2 + \"3\" + 4 + 5);",
+      "answer": "3345",
+      "explanation": "+ runs left to right. 1 + 2 is 3, then the string turns every later piece into text: 33, 334, 3345."
+    }
+  ],
+  [
+    {
+      "language": "Rust",
+      "difficulty": "Easy",
+      "code": "println!(\"{}\", \"rs\".repeat(3));",
+      "answer": "rsrsrs",
+      "explanation": "repeat pastes the string end to end, three times."
+    },
+    {
+      "language": "Swift",
+      "difficulty": "Medium",
+      "code": "print(17 / 5)",
+      "answer": "3",
+      "explanation": "Dividing two integers drops the fraction. 17 / 5 is 3."
+    },
+    {
+      "language": "SQLite",
+      "difficulty": "Hard",
+      "code": "SELECT REPLACE(UPPER('java'), 'A', 'O');",
+      "answer": "JOVO",
+      "explanation": "UPPER shouts the word first. REPLACE then changes every A, so java becomes JOVO."
+    },
+    {
+      "language": "C",
+      "difficulty": "Expert",
+      "code": "printf(\"%d\", 4 << 2);",
+      "answer": "16",
+      "explanation": "Each step left doubles the number. Two steps from 4 land on 16."
+    },
+    {
+      "language": "Go",
+      "difficulty": "Quirk",
+      "code": "fmt.Println(strings.ToUpper(\"go\") + strings.ToLower(\"GO\"))",
+      "answer": "GOgo",
+      "explanation": "ToUpper and ToLower change the whole piece, then + glues GOgo."
+    }
+  ],
+  [
+    {
+      "language": "Java",
+      "difficulty": "Easy",
+      "code": "System.out.println(\"ja\" + \"va\");",
+      "answer": "java",
+      "explanation": "+ on strings glues them in order."
+    },
+    {
+      "language": "Kotlin",
+      "difficulty": "Medium",
+      "code": "println(\"kotlin\".drop(3))",
+      "answer": "lin",
+      "explanation": "drop throws away the first three characters. lin remains."
+    },
+    {
+      "language": "Elixir",
+      "difficulty": "Hard",
+      "code": "s = \"level\"\nIO.puts(String.slice(s, 0, 2) <> String.slice(s, 3, 2))",
+      "answer": "leel",
+      "explanation": "slice is 0-based. The first call keeps le, the second keeps el, and <> glues them."
+    },
+    {
+      "language": "Perl",
+      "difficulty": "Expert",
+      "code": "print 1 . 2 + 3;",
+      "answer": "15",
+      "explanation": "Plus runs before the dot. 2 + 3 is 5, then 1 and 5 are glued into 15."
+    },
+    {
+      "language": "Rust",
+      "difficulty": "Quirk",
+      "code": "println!(\"{}\", 'A' as u8);",
+      "answer": "65",
+      "explanation": "A character is a number underneath. 'A' is 65 in ASCII, so the cast prints 65."
+    }
+  ],
+  [
+    {
+      "language": "C#",
+      "difficulty": "Easy",
+      "code": "Console.WriteLine(\"dot\".ToUpper());",
+      "answer": "DOT",
+      "explanation": "ToUpper shouts every letter in the word."
+    },
+    {
+      "language": "TypeScript",
+      "difficulty": "Medium",
+      "code": "function half(n: number): number {\n  return Math.floor(n / 2);\n}\nconsole.log(half(9));",
+      "answer": "4",
+      "explanation": "floor throws away the fraction. 9 / 2 is 4.5, which becomes 4."
+    },
+    {
+      "language": "Scala",
+      "difficulty": "Hard",
+      "code": "println(\"bridge\".substring(1, 4).reverse)",
+      "answer": "dir",
+      "explanation": "substring keeps rid. reverse flips those letters."
+    },
+    {
+      "language": "R",
+      "difficulty": "Expert",
+      "code": "cat(sum((1:4) ^ 2))",
+      "answer": "30",
+      "explanation": "The squares are 1, 4, 9 and 16. sum adds them."
+    },
+    {
+      "language": "Java",
+      "difficulty": "Quirk",
+      "code": "System.out.println(7 / 2 * 2);",
+      "answer": "6",
+      "explanation": "Both operators run left to right on integers. 7 / 2 is 3, then 3 * 2 is 6."
+    }
+  ],
+  [
+    {
+      "language": "Ruby",
+      "difficulty": "Easy",
+      "code": "puts \"ru\" + \"by\"",
+      "answer": "ruby",
+      "explanation": "+ glues the two strings in order."
+    },
+    {
+      "language": "Bash",
+      "difficulty": "Medium",
+      "code": "echo $((10 % 4))",
+      "answer": "2",
+      "explanation": "% is the remainder. 10 divided by 4 leaves 2."
+    },
+    {
+      "language": "Haskell",
+      "difficulty": "Hard",
+      "code": "main = putStrLn (reverse (map succ \"hal\"))",
+      "answer": "mbi",
+      "explanation": "succ walks each letter forward, so hal becomes ibm. reverse then flips that to mbi."
+    },
+    {
+      "language": "Python",
+      "difficulty": "Expert",
+      "code": "xs = [[1, 2], [3, 4]]\nprint([n for row in xs for n in row])",
+      "answer": "[1, 2, 3, 4]",
+      "explanation": "The first for walks the rows and the second walks inside each row. The numbers come out flat."
+    },
+    {
+      "language": "C#",
+      "difficulty": "Quirk",
+      "code": "Console.WriteLine(7 / 2 * 2);",
+      "answer": "6",
+      "explanation": "Division and multiplication run left to right. 7 / 2 is 3, then 3 * 2 is 6."
+    }
+  ],
+  [
+    {
+      "language": "PHP",
+      "difficulty": "Easy",
+      "code": "echo \"p\" . \"hp\";",
+      "answer": "php",
+      "explanation": "The dot glues strings. It does not add them."
+    },
+    {
+      "language": "Lua",
+      "difficulty": "Medium",
+      "code": "print(string.sub(\"crates\", 3, 5))",
+      "answer": "ate",
+      "explanation": "Counting from 1, characters 3 through 5 are a, t and e."
+    },
+    {
+      "language": "Dart",
+      "difficulty": "Hard",
+      "code": "print(\"bridge\".substring(1, 4).split(\"\").reversed.join());",
+      "answer": "dir",
+      "explanation": "substring keeps rid. split makes the letters, reversed flips them, and join glues them back."
+    },
+    {
+      "language": "JavaScript",
+      "difficulty": "Expert",
+      "code": "const add = x => y => x + y;\nconsole.log(add(2)(5), add(10)(1));",
+      "answer": "7 11",
+      "explanation": "add(2) hands back a function that still remembers 2. Calling it with 5 makes 7, and add(10)(1) makes 11."
+    },
+    {
+      "language": "Ruby",
+      "difficulty": "Quirk",
+      "code": "puts \"ab\" * 3",
+      "answer": "ababab",
+      "explanation": "Multiplying a string repeats it. ab three times is ababab."
+    }
+  ],
+  [
+    {
+      "language": "Swift",
+      "difficulty": "Easy",
+      "code": "print(\"sw\" + \"ift\")",
+      "answer": "swift",
+      "explanation": "+ glues the strings in order."
+    },
+    {
+      "language": "SQLite",
+      "difficulty": "Medium",
+      "code": "SELECT INSTR('gopher', 'ph');",
+      "answer": "3",
+      "explanation": "INSTR is 1-based. ph starts at the third character."
+    },
+    {
+      "language": "C",
+      "difficulty": "Hard",
+      "code": "printf(\"%d\", (5 > 3) + (2 > 4));",
+      "answer": "1",
+      "explanation": "A comparison is 1 when it holds and 0 when it does not. 5 > 3 is 1, 2 > 4 is 0, and the sum is 1."
+    },
+    {
+      "language": "Go",
+      "difficulty": "Expert",
+      "code": "a := \"code\"\nfmt.Println(a[:1] + strings.ToUpper(a[1:3]) + a[3:])",
+      "answer": "cODe",
+      "explanation": "The middle slice od is shouted, then the untouched ends are glued back. c and e stay small."
+    },
+    {
+      "language": "PHP",
+      "difficulty": "Quirk",
+      "code": "echo \"5\" + \"2\";",
+      "answer": "7",
+      "explanation": "Plus is arithmetic, so both strings are read as numbers and added."
     }
   ]
 ]
