@@ -58,6 +58,7 @@ const today = dayRecord(save, day);
 let puzzles = [];
 let locked = false;
 let shareTimer = 0;
+let historyPosition = 0;
 
 // ' and " are the same answer. Spaces between values stay, so 20 0 is not 200.
 // Spaces beside brackets, commas and colons do not count. alternatives lists other spellings.
@@ -385,6 +386,7 @@ function render() {
     renderStatus();
     $("window").classList.remove("glow");
     $("guess").classList.remove("shake");
+    historyPosition = today.wrong.length;
 
     const index = today.results.length;
     if (index >= puzzles.length) return showFinish();
@@ -526,7 +528,17 @@ function flashShare(label) {
 
 // Events
 $("guess").addEventListener("keydown", (e) => {
-    if (e.key === "Enter") submitGuess();
+    if (e.key === "Enter") return submitGuess();
+    if (e.key === "ArrowUp" && historyPosition > 0) {
+        e.preventDefault();
+        historyPosition--;
+        $("guess").value = today.wrong[historyPosition];
+    }
+    if (e.key === "ArrowDown" && historyPosition < today.wrong.length) {
+        e.preventDefault();
+        historyPosition++;
+        $("guess").value = today.wrong[historyPosition] ?? "";
+    }
 });
 
 $("next").addEventListener("click", render);
