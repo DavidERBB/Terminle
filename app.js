@@ -456,7 +456,7 @@ function finishPuzzle(correct, puzzle) {
     );
     $("next").textContent = isLast ? "See results" : "Next";
     $("next").hidden = false;
-    document.addEventListener("keyup", () => $("next").focus(), { once: true });
+    document.addEventListener("keyup", () => $("next").focus({ preventScroll: true }), { once: true });
 }
 
 function shakeGuess() {
