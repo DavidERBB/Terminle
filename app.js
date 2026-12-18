@@ -371,8 +371,8 @@ function showAnswer(className, text) {
     el.textContent = text;
     if (!text) return;
     const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    el.addEventListener("scrollend", () => $("next").focus({ preventScroll: true }), { once: true });
     el.scrollIntoView({ block: "nearest", behavior });
-    el.onscrollend = () => $("next").focus({ preventScroll: true });
 }
 
 function guessRow(text, correct = false) {
