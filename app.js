@@ -371,6 +371,7 @@ function showAnswer(className, text) {
     el.textContent = text;
     if (!text) return;
     const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    el.addEventListener("scrollend", () => $("next").focus({ preventScroll: true }), { once: true });
     el.scrollIntoView({ block: "nearest", behavior });
 }
 
@@ -464,7 +465,6 @@ function finishPuzzle(correct, puzzle) {
     );
     $("next").textContent = isLast ? "See results" : "Next";
     $("next").hidden = false;
-    setTimeout(() => $("next").focus(), 0);
 }
 
 function shakeGuess() {
